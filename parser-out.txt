@@ -1,0 +1,30 @@
+﻿=== Format Detection ===
+Format: maven
+
+=== Parsed Steps ===
+ - Checkout & Workspace Setup: 5s [success] flaky=false unparseable=false
+ - Compile Sources: 17s [success] flaky=false unparseable=false
+ - Run Test Suite (28 tests): 540s [success] flaky=true unparseable=false
+ - Post-Build Actions: 11s [success] flaky=false unparseable=false
+_detectedTotalTime: 556
+
+=== Analysis ===
+Total Time: 556 s (9m 16s)
+Slowest Step: Run Test Suite (28 tests)
+Flaky Steps: [ 'Run Test Suite (28 tests)' ]
+
+=== Score ===
+CI Health Score: 55/100
+
+=== Key Insight ===
+Chrome/ChromeDriver version mismatch detected (28 CDP warnings) ΓÇö this causes Selenium environment instability and will eventually break tests. "Run Test Suite (28 tests)" is flaky, suggesting network-dependent or timing-sensitive assertions that need explicit waits or retry logic.
+
+=== Suggestions ===
+1. ≡ƒîÉ Fix Chrome/ChromeDriver version mismatch [high]
+   ΓåÆ Found 28 "Unable to find CDP implementation" warnings ΓÇö your ChromeDriver version doesn't match the installed Chrome. Pin both to the same major version to eliminate Selenium environment instability.
+2. ≡ƒöä Isolate flaky Selenium tests with retry logic [high]
+   ΓåÆ "Run Test Suite (28 tests)" is marked flaky. Add a TestNG retry listener (IRetryAnalyzer) or use @Test(retryAnalyzer=...) ΓÇö avoid relying on network-sensitive assertions without explicit waits.
+3. ΓÜí Parallelize test execution with TestNG parallel suites [medium]
+   ΓåÆ Running 28 tests sequentially takes 540s. Configuring parallel="tests" in testng.xml could reduce this by ~60%, saving ~324s per build.
+4. ≡ƒôª Enable Maven dependency caching in Jenkins [medium]
+   ΓåÆ Configure Jenkins workspace to cache the ~/.m2/repository directory between builds. First-time Maven builds download all dependencies fresh ΓÇö caching can save 30ΓÇô120s depending on pom.xml size.

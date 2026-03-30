@@ -1,0 +1,76 @@
+================================================
+CIScope Demo — Optimized Pipeline (After Optimization)
+Build ID: demo-opt-001
+Triggered: 2024-01-16 10:00:00 UTC | Branch: main
+================================================
+
+[START] Checkout Code
+Fetching latest refs (shallow clone)...
+HEAD is now at a1b2c3d feat: add user authentication module
+[END] Checkout Code | duration: 5s | status: success
+
+[START] Setup Environment
+Restoring cached environment config...
+Node.js v18.17.0 ready (cached)
+[END] Setup Environment | duration: 4s | status: success
+
+[START] Install Dependencies
+Cache hit: node_modules (1,247 packages — sha256 match)
+Restoring from cache... done in 3s
+All dependencies ready.
+[END] Install Dependencies | duration: 9s | status: success
+
+[START] Lint Code
+Running ESLint (incremental — 12 changed files)...
+No issues found.
+[END] Lint Code | duration: 6s | status: success
+
+[START] Run Unit Tests (Shard 1/3)
+Running Jest shard 1/3 (68 tests)...
+PASS src/auth/UserAuth.test.js
+PASS src/utils/helpers.test.js
+PASS src/config/settings.test.js
+Tests: 0 failed, 68 passed
+[END] Run Unit Tests (Shard 1/3) | duration: 41s | status: success
+
+[START] Run Unit Tests (Shard 2/3)
+Running Jest shard 2/3 (67 tests)...
+PASS src/payment/PaymentService.test.js
+PASS src/api/endpoints.test.js
+PASS src/middleware/auth.test.js
+Tests: 0 failed, 67 passed
+[END] Run Unit Tests (Shard 2/3) | duration: 38s | status: success
+
+[START] Run Unit Tests (Shard 3/3)
+Running Jest shard 3/3 (66 tests)...
+PASS src/dashboard/Dashboard.test.js
+PASS src/reports/Report.test.js
+PASS src/export/CsvExport.test.js
+Tests: 0 failed, 66 passed
+[END] Run Unit Tests (Shard 3/3) | duration: 43s | status: success
+
+[START] Build Application
+Running esbuild (10x faster than Webpack)...
+Bundling 87 modules in parallel...
+Build complete: 52 chunks, 11.8 MB (optimized)
+[END] Build Application | duration: 44s | status: success
+
+[START] Security Scan
+npm audit (cached results — lock file unchanged)...
+0 vulnerabilities found
+[END] Security Scan | duration: 4s | status: success
+
+[START] Deploy to Staging
+Using pre-warmed Docker layer cache (12/14 layers cached)...
+Pushing 2 changed layers to registry...
+Deploying to staging cluster...
+Health check passed in 8s
+[END] Deploy to Staging | duration: 38s | status: success
+
+================================================
+Build Summary
+Total Duration: 232s (~4 min)
+Status: SUCCESS
+No flaky steps detected
+0 vulnerabilities
+================================================

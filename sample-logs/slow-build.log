@@ -1,0 +1,82 @@
+================================================
+CIScope Demo — Slow Pipeline (Before Optimization)
+Build ID: demo-slow-001
+Triggered: 2024-01-15 10:00:00 UTC | Branch: main
+================================================
+
+[START] Checkout Code
+Cloning repository into workspace...
+HEAD is now at a1b2c3d feat: add user authentication module
+[END] Checkout Code | duration: 8s | status: success
+
+[START] Setup Environment
+Loading environment configuration...
+Installing Node.js v18.17.0 from scratch (no cache)...
+Configuring build environment variables...
+[END] Setup Environment | duration: 45s | status: success
+
+[START] Install Dependencies
+npm warn deprecated inflight@1.0.6
+npm warn deprecated rimraf@3.0.2
+No lock file cache found — downloading all packages from registry...
+Resolving dependency tree (1,247 packages from 623 contributors)...
+Downloading packages: ████████████░░░░░░░░ 60%...
+Downloading packages: ████████████████████ 100%...
+[END] Install Dependencies | duration: 542s | status: success
+
+[START] Lint Code
+Running ESLint on 248 source files...
+Running Prettier format check...
+Found 0 errors, 3 warnings (unused import in UserAuth.js)
+[END] Lint Code | duration: 34s | status: success
+
+[START] Run Unit Tests
+Running Jest test suite (201 tests across 10 suites)...
+  ● UserAuth.test.js › should authenticate user — Timeout: 5000ms exceeded
+  ● PaymentService.test.js › process payment — intermittent DB connection error
+  ● UserAuth.test.js › should refresh token — network socket hang up
+
+FAIL src/auth/UserAuth.test.js (3 failed)
+FAIL src/payment/PaymentService.test.js (1 failed)
+Test Suites: 2 failed, 8 passed, 10 total
+Tests:       4 failed, 197 passed, 201 total
+[END] Run Unit Tests | duration: 188s | status: failed
+
+Retrying step: Run Unit Tests
+##[warning] Step "Run Unit Tests" failed intermittently — retrying (attempt 2/3)
+
+[START] Run Unit Tests
+Running Jest test suite (retry — 201 tests)...
+PASS src/auth/UserAuth.test.js
+PASS src/payment/PaymentService.test.js
+Test Suites: 0 failed, 10 passed, 10 total
+Tests:       0 failed, 201 passed, 201 total
+[END] Run Unit Tests | duration: 156s | status: success
+
+[START] Build Application
+Running TypeScript compiler (tsc)...
+Bundling with Webpack 5 (mode: production)...
+Generating source maps for 87 modules...
+Optimizing and chunking output...
+Build complete: 52 chunks, 14.2 MB total
+[END] Build Application | duration: 298s | status: success
+
+[START] Security Scan
+Running npm audit...
+found 4 vulnerabilities (1 critical, 1 high, 2 moderate)
+[END] Security Scan | duration: 22s | status: warning
+
+[START] Deploy to Staging
+Building Docker image (no layer cache)...
+Pushing 14 layers to container registry...
+Deploying to staging cluster (rolling update)...
+Waiting for health check...
+[END] Deploy to Staging | duration: 112s | status: success
+
+================================================
+Build Summary
+Total Duration: 1405s (~23 min)
+Status: SUCCESS (with warnings)
+Flaky steps detected: Run Unit Tests
+Vulnerabilities: 4 found
+================================================
